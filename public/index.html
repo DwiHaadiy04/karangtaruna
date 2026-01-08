@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karang Taruna RT 02 RW 06 - Kampung Kami</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gradient-start: #2563eb;
+            --gradient-end: #8b5cf6;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Carousel Container */
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            min-height: 70vh;
+        }
+        
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+        
+        .carousel-section {
+            min-width: 100%;
+            flex-shrink: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .carousel-nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(37, 99, 235, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .carousel-nav-btn:hover {
+            background: rgba(37, 99, 235, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-nav-btn.prev {
+            left: 20px;
+        }
+        
+        .carousel-nav-btn.next {
+            right: 20px;
+        }
+        
+        .carousel-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            .carousel-nav-btn.prev {
+                left: 10px;
+            }
+            .carousel-nav-btn.next {
+                right: 10px;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/seed/kampung/1600/900') center/cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Card Styles */
+        .activity-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .activity-card img {
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .upload-area {
+            border: 3px dashed #ddd;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(255,107,107,0.05);
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(255,107,107,0.1);
+        }
+        
+        /* Members Section */
+        .member-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            height: 100%;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .member-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            margin: 0 auto 20px;
+        }
+        
+        /* News Section */
+        .news-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255,107,107,0.25);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        /* Poll Section */
+        .poll-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .poll-option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .poll-option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(255,107,107,0.1);
+        }
+        
+        .poll-option.selected {
+            background-color: rgba(255,107,107,0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .poll-result {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .poll-result-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            transform: scale(1.1);
+        }
+
+        .splash-content {
+            text-align: center;
+            color: white;
+            animation: splashFadeIn 1.5s ease;
+        }
+
+        @keyframes splashFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .logo-animation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: logoPulse 2s ease infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            animation: iconRotate 3s ease infinite;
+        }
+
+        @keyframes iconRotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .logo-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: textGlow 2s ease infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+            to {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
+            }
+        }
+
+        .logo-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        .welcome-text {
+            margin-bottom: 50px;
+        }
+
+        .welcome-text h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .enter-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .enter-btn:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .enter-btn:active {
+            transform: translateY(0);
+        }
+
+        .enter-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .enter-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .vision-mission-section {
+            display: none;
+            text-align: center;
+            color: white;
+            animation: fadeInUp 1s ease;
+        }
+
+        .vision-mission-section.show {
+            display: block;
+        }
+
+        .vision-mission-section h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .vision-mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .vision-mission-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .vision-mission-card h4 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .vision-mission-card p {
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .color-philosophy-splash {
+            margin-top: 20px;
+        }
+
+        .color-box-splash {
+            display: inline-flex;
+            align-items: center;
+            margin: 10px 15px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .color-circle {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-title {
+                font-size: 2.5rem;
+            }
+
+            .logo-icon {
+                font-size: 3rem;
+            }
+
+            .welcome-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .enter-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div id="splash-cursor-container"></div>
+        <div class="splash-content">
+            <div class="logo-container">
+                <div class="logo-animation">
+                    <i class="fas fa-users logo-icon"></i>
+                    <div class="logo-text">
+                        <h1 class="logo-title">Karang Taruna</h1>
+                        <p class="logo-subtitle">RT 02 RW 06</p>
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-text">
+                <h2>Selamat Datang</h2>
+                <p>Bersama Membangun Kampung yang Lebih Baik</p>
+            </div>
+            <button class="enter-btn" id="enterBtn" onclick="continueToWebsite()">
+                <span>Masuk Website</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-users"></i> Karang Taruna RT 02</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#members">Anggota</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#activities">Kegiatan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#finance">Keuangan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#poll">Polling</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Selamat Datang di Karang Taruna RT 02</h1>
+                <p class="lead">Bersama Membangun Kampung yang Lebih Baik</p>
+                <div class="mt-4">
+                    <a href="#activities" class="btn btn-warning btn-lg me-3 px-4">
+                        <i class="fas fa-calendar-alt"></i> Lihat Kegiatan
+                    </a>
+                    <a href="#gallery" class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-images"></i> Lihat Galeri
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Wrapper -->
+    <div class="carousel-wrapper">
+        <button class="carousel-nav-btn prev" id="carouselPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-nav-btn next" id="carouselNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <div class="carousel-container" id="carouselContainer">
+            <!-- About Section -->
+            <section id="about" class="py-5 carousel-section">
+                <div class="container">
+                    <div class="row align-items-center mb-5">
+                        <div class="col-lg-6">
+                            <h2 class="mb-4">Tentang Karang Taruna RT 02</h2>
+                            <p class="lead">Karang Taruna RT 02 RW 06 adalah organisasi pemuda yang berkomitmen untuk membangun kampung yang lebih baik melalui berbagai program dan kegiatan positif.</p>
+                            <p>Kami terdiri dari pemuda-pemuda yang peduli dengan perkembangan kampung, berdedikasi untuk menciptakan lingkungan yang harmonis, aman, dan sejahtera.</p>
+                            <div class="mt-4">
+                                <span class="badge bg-primary me-2"><i class="fas fa-users"></i> <span id="memberCount">0</span> Anggota Aktif</span>
+                                <span class="badge bg-success me-2"><i class="fas fa-calendar-check"></i> <span id="activityCount">0</span> Kegiatan</span>
+                                <span class="badge bg-info"><i class="fas fa-images"></i> <span id="galleryCount">0</span> Foto</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <img src="https://picsum.photos/seed/karangtaruna/600/400" class="img-fluid rounded shadow" alt="Karang Taruna">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Members Section -->
+            <section id="members" class="py-5 bg-light carousel-section">
+                <div class="container">
+                    <h2 class="text-center mb-5">Anggota Karang Taruna</h2>
+                    <div class="row g-4" id="membersContainer">
+                        <!-- Members will be loaded here -->
+                    </div>
+                    <div id="membersEmpty" class="empty-state" style="display: none;">
+                        <i class="fas fa-users"></i>
+                        <h4>Belum ada anggota</h4>
+                        <p>Data anggota akan ditampilkan di sini</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities Section -->
+            <section id="activities" class="py-5 carousel-section">
+                <div class="container">
+                    <h2 class="text-center mb-5">Kegiatan Terbaru</h2>
+                    <div class="row g-4" id="activitiesContainer">
+                        <!-- Activities will be loaded here -->
+                    </div>
+                    <div id="activitiesEmpty" class="empty-state" style="display: none;">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Belum ada kegiatan</h4>
+                        <p>Kegiatan akan ditampilkan di sini</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section id="news" class="py-5 bg-light carousel-section">
+                <div class="container">
+                    <h2 class="text-center mb-5">Berita Terbaru</h2>
+                    <div class="row" id="newsContainer">
+                        <!-- News will be loaded here -->
+                    </div>
+                    <div id="newsEmpty" class="empty-state" style="display: none;">
+                        <i class="fas fa-newspaper"></i>
+                        <h4>Belum ada berita</h4>
+                        <p>Berita akan ditampilkan di sini</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Finance Section -->
+            <section id="finance" class="py-5 carousel-section">
+                <div class="container">
+                    <h2 class="text-center mb-5">Transparansi Keuangan</h2>
+                    
+                    <!-- Finance Summary Cards -->
+                    <div class="row mb-5 justify-content-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-primary text-white text-center p-4 shadow h-100">
+                                <i class="fas fa-wallet fa-3x mb-3"></i>
+                                <h5>Saldo Kas Saat Ini</h5>
+                                <h2 class="fw-bold" id="publicBalance">Rp 0</h2>
+                                <p class="mb-0 small text-white-50">Update Real-time</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-white py-3"><h5 class="mb-0"><i class="fas fa-history text-primary me-2"></i> Riwayat Transaksi Terakhir</h5></div>
+                        <div class="card-body p-0"><div class="table-responsive"><table class="table table-striped mb-0"><thead class="bg-light"><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th class="text-end">Nominal</th></tr></thead><tbody id="publicFinanceTable"></tbody></table></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Poll Section -->
+            <section id="poll" class="py-5 carousel-section">
+                <div class="container">
+            <h2 class="text-center mb-5">Polling Kegiatan</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="poll-container">
+                        <div id="activitiesPollContainer">
+                            <!-- Activities with polls will be loaded here -->
+                        </div>
+                        <div id="pollEmpty" class="empty-state" style="display: none;">
+                            <i class="fas fa-vote-yea"></i>
+                            <h4>Belum ada kegiatan untuk polling</h4>
+                            <p>Polling akan tersedia ketika ada kegiatan yang dibuat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section id="gallery" class="py-5 bg-light carousel-section">
+                <div class="container">
+            <h2 class="text-center mb-5">Galeri Kegiatan</h2>
+            
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt fa-3x mb-3 text-primary"></i>
+                <h4>Upload Foto ke Galeri</h4>
+                <p class="text-muted">Klik atau drag & drop gambar di sini</p>
+                <input type="file" id="galleryUpload" accept="image/*" style="display: none;" multiple>
+                <small class="text-muted d-block mt-2">Format yang didukung: JPG, PNG, GIF, WebP (Max 5MB per file)</small>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="row g-3" id="galleryContainer">
+                <!-- Gallery items will be loaded here -->
+            </div>
+            <div id="galleryEmpty" class="empty-state" style="display: none;">
+                <i class="fas fa-images"></i>
+                <h4>Galeri masih kosong</h4>
+                <p>Upload foto pertama Anda di atas</p>
+            </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Hubungi Kami</h2>
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <form class="contact-form" id="contactForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pesan</label>
+                            <textarea class="form-control" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Karang Taruna RT 02 RW 06</h5>
+                    <p>Bersama membangun kampung yang lebih baik</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5>Ikuti Kami</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <h5>Kontak</h5>
+                    <p><i class="fas fa-phone"></i> 0000-0000-0000</p>
+                    <p><i class="fas fa-envelope"></i> karangtaruna@example.com</p>
+                    <a href="admin.html" class="text-white-50 small"><i class="fas fa-cog"></i> Admin Panel</a>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p>&copy; 2024 Karang Taruna RT 02 RW 06. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Attendance Modal -->
+    <div class="modal fade" id="attendanceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Kehadiran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="attendanceForm">
+                        <input type="hidden" id="attendanceMemberId">
+                        <div class="mb-3">
+                            <label class="form-label">Nama</label>
+                            <input type="text" class="form-control" id="attendanceMemberName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status Kehadiran *</label>
+                            <select class="form-control" id="attendanceStatus" required>
+                                <option value="hadir">Hadir</option>
+                                <option value="izin">Izin</option>
+                                <option value="sakit">Sakit</option>
+                                <option value="alfa">Alfa</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="confirmAttendance">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Foto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadForm">
+                        <div class="mb-3">
+                            <label class="form-label">Judul Foto (Opsional)</label>
+                            <input type="text" class="form-control" id="photoTitle" placeholder="Masukkan judul">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Deskripsi (Opsional)</label>
+                            <textarea class="form-control" id="photoDescription" rows="3" placeholder="Masukkan deskripsi"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Pengupload (Opsional)</label>
+                            <input type="text" class="form-control" id="photoUploader" placeholder="Nama Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">PIN Anggota *</label>
+                            <input type="password" class="form-control" id="photoPIN" placeholder="Masukkan PIN anggota" required>
+                            <small class="text-muted">Hanya anggota yang memiliki PIN dapat upload foto</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="confirmUpload">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Three.js for WebGL Cursor -->
+    <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+    <!-- React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>
